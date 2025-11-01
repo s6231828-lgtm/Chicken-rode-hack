@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Timer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using Inter font as a default sans-serif font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center h-screen">
+
+    <div class="flex flex-col items-center text-center p-6">
+        
+        <!-- Image: ccyt.png -->
+        <!-- Yahaan "ccyt.png" ki jagah aapki image ka path hona chahiye. -->
+        <!-- Maine ek placeholder istemaal kiya hai. -->
+        <img src="ccyt.png" 
+             alt="Logo" 
+             class="w-48 h-48 object-contain rounded-lg shadow-lg mb-6"
+             onerror="this.src='https://placehold.co/192x192/334155/ffffff?text=ccyt.png'; this.onerror=null;">
+
+        <!-- 5 Minute Timer -->
+        <div id="timer" class="text-4xl font-mono font-bold text-cyan-400 mb-4">
+            05:00
+        </div>
+
+        <!-- Price Text -->
+        <p class="text-2xl font-semibold text-gray-300">
+            499 rupees
+        </p>
+
+    </div>
+
+    <script>
+        // --- Timer Logic ---
+
+        // 5 minutes in seconds
+        let duration = 5 * 60; 
+        
+        const timerElement = document.getElementById('timer');
+
+        // Start the countdown interval
+        const interval = setInterval(() => {
+            // Calculate minutes and seconds
+            let minutes = Math.floor(duration / 60);
+            let seconds = duration % 60;
+
+            // Format numbers to have a leading zero if less than 10
+            let displayMinutes = minutes < 10 ? '0' + minutes : minutes;
+            let displaySeconds = seconds < 10 ? '0' + seconds : seconds;
+
+            // Update the timer display
+            timerElement.textContent = `${displayMinutes}:${displaySeconds}`;
+
+            // Decrement the duration
+            duration--;
+
+            // Stop the interval when the timer reaches zero
+            if (duration < 0) {
+                clearInterval(interval);
+                timerElement.textContent = "00:00";
+                // Yahaan aap timer poora hone par kuch kar sakte hain
+            }
+        }, 1000); // Run every 1 second
+    </script>
+
+</body>
+</html>
